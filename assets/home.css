@@ -1,0 +1,85 @@
+/* The home page: the app in one picture, where to get it, and help. Builds on site.css (fonts,
+   colours, the footer). Nothing loaded from anywhere else. */
+
+.cs-home {
+  --paper: #f2f1ed;
+  --ink: #161618;
+  --amber: #d97706;
+  --seam: #f5a40b;
+  --card: #ffffff;
+  background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  .cs-home { --paper: #121214; --ink: #fafafa; --amber: #fbbf24; --seam: #fbbf24; --card: #1c1c1f; }
+}
+body.cs-home { background: var(--paper); }
+
+.wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+.top .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+.top .brand img { width: 32px; height: 32px; border-radius: 7.5px; box-shadow: 0 0 0 1px var(--rule); }
+.top nav { display: flex; gap: 22px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 64px 0 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.hero h1 { margin: 0; color: var(--ink); font-weight: 900; font-size: clamp(44px, 8vw, 88px); line-height: 0.98; letter-spacing: -0.045em; }
+.hero h1 span { color: var(--amber); }
+.hero p { margin: 0; max-width: 34em; font-size: clamp(17px, 2.2vw, 20px); line-height: 1.5; color: var(--body); }
+/* The official badges, as Apple and Google supply them, unaltered, at the same height (Google
+   asks for its badge to be no smaller than the others; Apple for clear space of a quarter of the
+   badge's height around it). */
+.stores { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 8px; }
+.store { display: block; line-height: 0; border-radius: 10px; }
+.store img { display: block; height: 54px; width: auto; }
+.store:hover { opacity: 0.85; }
+
+/* The post, two slides, the seam between them: exactly the slides' height, at their middle (each
+   post is two 4:5 slides side by side). seam.js redraws it to end on whole dashes; this is the
+   line without it. */
+.post { margin: 8px 0 0; }
+.post .slides { position: relative; }
+.post img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45); }
+.seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: repeating-linear-gradient(to bottom, var(--seam) 0 8px, transparent 8px 15px); }
+.seam.drawn { background: none; }
+.seam svg { display: block; stroke: var(--seam); stroke-width: 2; stroke-linecap: round; }
+.post figcaption { display: flex; justify-content: space-between; margin-top: 22px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding: 88px 0 72px; }
+.features h2 { margin: 0 0 8px; color: var(--ink); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.features p { margin: 0; font-size: 16px; line-height: 1.55; }
+.features div { padding-top: 18px; background: repeating-linear-gradient(to right, var(--seam) 0 10px, transparent 10px 18px) top left / 46px 2px no-repeat; }
+
+/* Second example */
+.second { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-bottom: 96px; }
+.second h2 { margin: 0 0 12px; color: var(--ink); font-size: clamp(30px, 4vw, 44px); font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; }
+.second h2 span { color: var(--amber); }
+.second p { margin: 0; font-size: 17px; line-height: 1.55; }
+
+/* Help */
+.help { padding: 0 0 96px; }
+.help > h2 { margin: 0 0 18px; color: var(--ink); font-size: clamp(30px, 4vw, 44px); font-weight: 900; letter-spacing: -0.035em; }
+.help details { border-top: 1px solid var(--rule); }
+.help details:last-of-type { border-bottom: 1px solid var(--rule); }
+.help summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; color: var(--ink); font-size: 17px; font-weight: 700; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: '+'; color: var(--amber); font-weight: 700; font-size: 22px; line-height: 1; }
+.help details[open] summary::after { content: '–'; }
+.help details p { margin: -4px 0 20px; max-width: 40em; font-size: 16px; line-height: 1.6; }
+
+@media (max-width: 760px) {
+  .top nav { gap: 16px; font-size: 14px; }
+  /* Room for the brand, Privacy and Impressum on one line: Help is the next thing down anyway. */
+  .top .nav-help { display: none; }
+  .hero { padding-top: 36px; }
+  .features { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 64px 0 56px; }
+  .second { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 72px; }
+  .store img { height: 48px; }
+}
+
+/* site.css lays out the legal pages' numbered h2s as a row; here they are plain headings. */
+.cs-home h2 { display: block; }

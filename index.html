@@ -3,28 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carousel Studio</title>
-  <meta name="description" content="Legal information for the Carousel Studio app.">
+  <title>Carousel Studio – Photos in. Carousel out.</title>
+  <meta name="description" content="Make photo carousels that run seamlessly from slide to slide, right on your phone. No account, nothing uploaded.">
   <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Carousel Studio">
+  <meta property="og:description" content="Photos in. Carousel out. Seamless photo carousels, made on your phone.">
+  <meta property="og:image" content="https://jwerke.github.io/assets/og-image.jpg">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/carousel-studio-icon.png">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/home.css">
   <script src="assets/contact.js" defer></script>
+  <script src="assets/seam.js" defer></script>
 </head>
-<body>
-  <main class="home">
-    <div class="app">
-      <img src="assets/carousel-studio-icon.png" alt="" width="72" height="72">
-      <div>
-        <h1>Carousel Studio</h1>
-        <p class="tagline">Photo carousels that flow seamlessly from slide to slide.</p>
+<body class="cs-home">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="assets/carousel-studio-icon.png" alt="" width="32" height="32"><span>Carousel Studio</span></a>
+      <nav aria-label="Site">
+        <a class="nav-help" href="#help">Help</a>
+        <a href="carousel-studio/privacy/">Privacy</a>
+        <a href="carousel-studio/impressum/">Impressum</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="get">
+      <h1>Photos in.<br><span>Carousel out.</span></h1>
+      <p>Lay your photos across the slides of a carousel, so it joins up as people swipe. Made on your phone, in a minute.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6837196259"><img src="assets/badge-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.carousel.studio"><img src="assets/badge-google-play.png" alt="Get it on Google Play" width="181" height="54"></a>
       </div>
-    </div>
-    <ul class="links">
-      <li><a href="carousel-studio/privacy/">Privacy Policy</a></li>
-      <li><a href="carousel-studio/impressum/" lang="de">Impressum</a></li>
-    </ul>
-  </main>
+    </section>
+
+    <figure class="post">
+      <div class="slides"><img src="assets/post-portugal.jpg" alt="A two-slide carousel: three photos from the Algarve coast run across both slides, with the word Portugal spread over them." width="1600" height="1000"><span class="seam" aria-hidden="true"></span></div>
+      <figcaption><span>Slide 1</span><span>Slide 2</span></figcaption>
+    </figure>
+
+    <section class="features">
+      <div><h2>Across the seam</h2><p>One photo can sit on two slides at once. Swipe, and the carousel joins up.</p></div>
+      <div><h2>Text over both slides</h2><p>Pick a font, space it out, set it to Invert. It runs across the whole post.</p></div>
+      <div><h2>Nothing uploaded</h2><p>No account, no sign-up. It works offline, and your photos stay on your phone.</p></div>
+    </section>
+
+    <section class="second">
+      <figure class="post" style="margin:0"><div class="slides"><img src="assets/post-lindau.jpg" alt="A two-slide carousel: a lighthouse photo fills the first slide, two photos stack on the second, on a cream frame with the word Lindau." width="1600" height="1000"><span class="seam" aria-hidden="true"></span></div></figure>
+      <div>
+        <h2>Frames, gaps<br><span>and stacks.</span></h2>
+        <p>Give a photo a slide of its own, stack two on one slide, crop each one, and set the spacing and background your way.</p>
+      </div>
+    </section>
+
+    <section class="help" id="help">
+      <h2>Help</h2>
+      <details><summary>How do I post it?</summary><p>Tap Export. The slides are saved as separate images, in order, and the share sheet opens: pick the app you post with, or save them to your photos and post them together as one carousel.</p></details>
+      <details><summary>What sizes does it export?</summary><p>Each slide at 1080 × 1350 (4:5) or 1080 × 1080 (1:1), or larger at 1.5× or 2× for extra detail, as JPEG or PNG. It can also export the whole post as one wide image.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. There is no sign-up and nothing to log in to. Your projects are kept on your device.</p></details>
+      <details><summary>Does it work on iPad and tablets?</summary><p>Yes, held upright or sideways. Sideways, you see the live preview right under the canvas.</p></details>
+      <details><summary>Where are my photos and projects stored?</summary><p>Only on your device. Nothing is uploaded, and the app works without an internet connection. The <a href="carousel-studio/privacy/">Privacy Policy</a> has the details.</p></details>
+      <details><summary>How do I send feedback or report a problem?</summary><p>Write to me via <a class="pc" data-k="m" data-v="bW9jLmxpYW1nQG5haHRhbm9qeWJkZXRmYXJj">Contact</a>. I read everything.</p></details>
+    </section>
+  </div>
 
   <footer class="site-footer">
     <div class="bar">
