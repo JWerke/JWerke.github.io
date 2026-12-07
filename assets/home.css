@@ -16,13 +16,7 @@ body.cs-home { background: var(--paper); }
 
 .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
 
-/* Header */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
-.top .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
-.top .brand img { width: 32px; height: 32px; border-radius: 7.5px; box-shadow: 0 0 0 1px var(--rule); }
-.top nav { display: flex; gap: 22px; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--ink); }
+/* The header is site.css's, the same on every page. */
 
 /* Hero */
 .hero { padding: 64px 0 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -72,9 +66,6 @@ body.cs-home { background: var(--paper); }
 .help details p { margin: -4px 0 20px; max-width: 40em; font-size: 16px; line-height: 1.6; }
 
 @media (max-width: 760px) {
-  .top nav { gap: 16px; font-size: 14px; }
-  /* Room for the brand, Privacy and Impressum on one line: Help is the next thing down anyway. */
-  .top .nav-help { display: none; }
   .hero { padding-top: 36px; }
   .features { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 64px 0 56px; }
   .second { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 72px; }

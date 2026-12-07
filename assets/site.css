@@ -1,4 +1,4 @@
-/* Carousel Studio – legal pages. Everything is served from this site: no external fonts, scripts
+/* Carousel Studio – the site's shared styles (the home page adds home.css). Everything is served from this site: no external fonts, scripts
    or images, so a visit sends nothing to anyone but the host. */
 
 @font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); }
@@ -7,8 +7,8 @@
 @font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/inter-latin-900-normal.woff2) format('woff2'); }
 
 :root {
-  --bg: #ffffff;
-  --surface: #f6f6f7;
+  --bg: #f2f1ed;
+  --surface: #ffffff;
   --text: #18181b;
   --body: #3f3f46;
   --muted: #71717a;
@@ -32,7 +32,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
@@ -52,28 +52,34 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .pc-x { display: none !important; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-/* Header: the app's mark and name */
-.site-header {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--rule);
+/* The column every page is laid out in: the header, the content and the footer all start and
+   end at the same place, so nothing shifts from one page to the next. */
+.site-header .bar, .page, .site-footer .bar { width: min(1080px, 100% - 40px); margin-left: auto; margin-right: auto; }
+
+/* Header: the app's mark and name, then Help, Privacy and Impressum. The same on every page (the
+   home page's and the legal pages' used to differ: the mark moved and only the legal pages had a
+   line under the header). */
+.site-header .bar { padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.brand img { width: 32px; height: 32px; border-radius: 7.5px; box-shadow: 0 0 0 1px var(--rule); }
+.site-nav { display: flex; gap: 22px; font-size: 15px; line-height: 1.4; font-weight: 600; white-space: nowrap; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+@media (max-width: 760px) {
+  .site-nav { gap: 16px; font-size: 14px; }
+  /* Room for the name, Privacy and Impressum on one line. */
+  .site-nav .nav-help { display: none; }
 }
-.site-header .bar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
-.brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--rule); }
-.site-header .section { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
 
 /* Page layout: contents beside the text on wide screens, above it on narrow ones */
-.page { max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-content: start; }
+.page { padding: 56px 0 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-content: start; }
 .page > .hero { grid-column: 1 / -1; }
 .hero .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero h1 { margin: 0; color: var(--text); font-size: 2.75rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.03em; }
 .hero .meta { margin: 12px 0 0; color: var(--muted); font-size: 0.9375rem; }
 .hero .meta span + span::before { content: "·"; margin: 0 10px; }
 
-.toc { position: sticky; top: 96px; align-self: start; }
+.toc { position: sticky; top: 32px; align-self: start; }
 .toc summary { margin: 0 0 12px; color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; list-style: none; cursor: default; pointer-events: none; }
 .toc summary::-webkit-details-marker { display: none; }
 .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
@@ -111,13 +117,13 @@ p:last-child { margin-bottom: 0; }
 
 /* Footer: the maker's mark */
 .site-footer { border-top: 1px solid var(--rule); }
-.site-footer .bar { max-width: 1080px; margin: 0 auto; padding: 28px 24px 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 0.875rem; }
+.site-footer .bar { padding: 28px 0 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 0.875rem; }
 .site-footer nav { display: flex; gap: 20px; }
 .site-footer nav a { color: var(--muted); text-decoration: none; }
 .site-footer nav a:hover, .site-footer nav a[aria-current="page"] { color: var(--text); }
-.maker { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
-.maker span { color: var(--muted); }
-.maker svg { height: 30px; width: auto; }
+/* The maker's signature: quiet, in the footer's own grey, as in the app's Settings. */
+.maker { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+.maker svg { height: 24px; width: auto; opacity: 0.75; }
 
 /* Start page */
 .home { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; }
@@ -142,12 +148,11 @@ p:last-child { margin-bottom: 0; }
   body { font-size: 15.5px; }
 }
 @media (max-width: 480px) {
-  .site-header .bar, .page, .site-footer .bar, .home { padding-left: 20px; padding-right: 20px; }
-  .site-header .section { display: none; }
+  .home { padding-left: 20px; padding-right: 20px; }
   .page { padding-bottom: 56px; }
   /* Footer on a phone: a centred sign-off – the maker's mark, the copyright, then the links */
   .site-footer .bar { flex-direction: column-reverse; align-items: center; gap: 18px; padding-top: 32px; padding-bottom: 40px; text-align: center; }
   .maker { flex-direction: column-reverse; gap: 10px; }
-  .maker svg { height: 40px; }
+  .maker svg { height: 28px; }
   .site-footer nav { gap: 24px; }
 }
