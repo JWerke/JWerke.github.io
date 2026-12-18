@@ -6,7 +6,12 @@
 @font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-latin-700-normal.woff2) format('woff2'); }
 @font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/inter-latin-900-normal.woff2) format('woff2'); }
 
+/* Headlines, as in the store screenshots; the italic for small captions. */
+@font-face { font-family: Newsreader; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/newsreader-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Newsreader; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/newsreader-latin-400-italic.woff2) format('woff2'); }
+
 :root {
+  --serif: Newsreader, "Iowan Old Style", Georgia, serif;
   --bg: #f2f1ed;
   --surface: #ffffff;
   --text: #18181b;
@@ -75,7 +80,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .page { padding: 56px 0 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-content: start; }
 .page > .hero { grid-column: 1 / -1; }
 .hero .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.hero h1 { margin: 0; color: var(--text); font-size: 2.75rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.03em; }
+.hero h1 { margin: 0; color: var(--text); font-family: var(--serif); font-size: 3.25rem; line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; }
 .hero .meta { margin: 12px 0 0; color: var(--muted); font-size: 0.9375rem; }
 .hero .meta span + span::before { content: "·"; margin: 0 10px; }
 
@@ -144,7 +149,7 @@ p:last-child { margin-bottom: 0; }
   .toc summary::after { content: "›"; font-size: 1.25rem; line-height: 1; color: var(--muted); transform: rotate(90deg); transition: transform 0.2s; }
   .toc details:not([open]) summary::after { transform: rotate(0deg); }
   .toc ol { padding: 0 18px 14px; }
-  .hero h1 { font-size: 2.125rem; }
+  .hero h1 { font-size: 2.5rem; }
   body { font-size: 15.5px; }
 }
 @media (max-width: 480px) {
